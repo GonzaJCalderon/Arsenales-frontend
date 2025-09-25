@@ -1,5 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation'; // ✅ IMPORTANTE
+import { useUsuarioActual } from '@/hooks/useUsuarios';
 
 
 import Image from 'next/image';
@@ -28,6 +29,7 @@ import {
   Merge,
   ContentCopy,
   ExitToApp,
+   ManageAccounts,
 } from '@mui/icons-material';
 import { useState } from 'react';
 import '@fontsource/poppins/400.css';
@@ -40,6 +42,8 @@ export default function ArsenalesMenu() {
 
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
+  const { usuario, loading } = useUsuarioActual();
+
   const menuItems = [
     { id: 1, title: 'EFECTIVOS POLICIALES', icon: Security, color: '#4F46E5', href: '/arsenales/efectivos' },
     { id: 2, title: 'DEPENDENCIAS', icon: Business, color: '#059669', href: '/arsenales/dependencias' },
@@ -51,20 +55,48 @@ export default function ArsenalesMenu() {
     { id: 8, title: 'ASIGNACIONES', icon: Assignment, color: '#059669', href: '/arsenales/asignaciones' },
     { id: 9, title: 'INFORMES', icon: Info, color: '#4F46E5', href: '/arsenales/informes' },
     { id: 10, title: 'DEVOLUCIONES', icon: Restore, color: '#DC2626', href: '/arsenales/devoluciones' },
-    { id: 11, title: 'UNIFICAR DEPENDENCIAS', icon: Merge, color: '#7C3AED', href: '/arsenales/unificar' },
-    { id: 12, title: 'ARMAS DUPLICADAS', icon: ContentCopy, color: '#EA580C', href: '/arsenales/duplicadas' },
+    // { id: 11, title: 'UNIFICAR DEPENDENCIAS', icon: Merge, color: '#7C3AED', href: '/arsenales/unificar' },
+    // { id: 12, title: 'ARMAS DUPLICADAS', icon: ContentCopy, color: '#EA580C', href: '/arsenales/duplicadas' },
+    {
+  id: 13,
+  title: 'LISTADO DE C.U.P.I.s',
+  icon: Description, // podés usar otro ícono si querés
+  color: '#16A34A', // verde (puede cambiarse)
+  href: '/arsenales/cupis',
+},
+{
+  id: 14,
+  title: 'USUARIOS DEL SISTEMA',
+  icon: Security, // podés usar otro icono si querés, por ejemplo: ManageAccounts
+  color: '#F59E0B', // un amarillo suave, podés cambiarlo
+  href: '/arsenales/usuarios',
+},
+
+ {
+    id: 15,
+    title: 'MI PERFIL', // 👈 NUEVO
+    icon: ManageAccounts,
+    color: '#2563EB', // Azul
+    href: '/arsenales/usuarios/perfil', // redirige a la página del perfil
+  },
   ];
 
 const handleCardClick = (href: string) => {
-  console.log(`Navegando a: ${href}`);
   router.push(href); // ✅ descomentado y funcional
 };
 
 
+const handleLogout = () => {
+  // 1️⃣ Elimina la cookie del token
+  document.cookie = 'token=; path=/; max-age=0';
 
-  const handleLogout = () => {
-    console.log('Cerrando sesión...');
-  };
+  // 2️⃣ Limpia cualquier información guardada del usuario
+  localStorage.removeItem('user');
+
+  // 3️⃣ Redirige al login
+  router.push('/arsenales/login');
+};
+
 
   return (
     <>
@@ -143,55 +175,66 @@ const handleCardClick = (href: string) => {
                 </Box>
               </Box>
 
-              {/* Usuario */}
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                <Box
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 2,
-                    background: '#F8FAFC',
-                    borderRadius: 2,
-                    px: 2,
-                    py: 1,
-                    border: '1px solid #E2E8F0',
-                  }}
-                >
-                  <Avatar
-                    sx={{
-                      width: 32,
-                      height: 32,
-                      bgcolor: '#4F46E5',
-                      color: 'white',
-                      fontWeight: 600,
-                      fontSize: 12,
-                    }}
-                  >
-                    GC
-                  </Avatar>
-                  <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
-                    <Typography sx={{ fontWeight: 600, fontSize: 13, color: '#1E293B' }}>
-                      GCALDERON
-                    </Typography>
-                  </Box>
-                </Box>
-                
-                <IconButton
-                  onClick={handleLogout}
-                  sx={{
-                    bgcolor: '#FEF2F2',
-                    color: '#DC2626',
-                    border: '1px solid #FECACA',
-                    width: 40,
-                    height: 40,
-                    '&:hover': {
-                      bgcolor: '#FEE2E2',
-                    },
-                  }}
-                >
-                  <ExitToApp sx={{ fontSize: 18 }} />
-                </IconButton>
-              </Box>
+            {/* Usuario */}
+<Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+  {/* Bloque clickeable para ir al perfil */}
+  <Box
+    onClick={() => router.push('/arsenales/usuarios/perfil')}
+    sx={{
+      display: 'flex',
+      alignItems: 'center',
+      gap: 2,
+      background: '#F8FAFC',
+      borderRadius: 2,
+      px: 2,
+      py: 1,
+      border: '1px solid #E2E8F0',
+      cursor: 'pointer',
+      transition: 'background 0.2s ease',
+      '&:hover': {
+        background: '#E2E8F0',
+      },
+    }}
+  >
+    <Avatar
+      sx={{
+        width: 32,
+        height: 32,
+        bgcolor: '#4F46E5',
+        color: 'white',
+        fontWeight: 600,
+        fontSize: 12,
+      }}
+    >
+      {usuario ? usuario.nombres[0] + usuario.apellidos[0] : 'U'}
+    </Avatar>
+
+    <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
+      <Typography sx={{ fontWeight: 600, fontSize: 13, color: '#1E293B' }}>
+        {loading ? 'Cargando...' : usuario?.username?.toUpperCase() || 'Sin usuario'}
+      </Typography>
+    </Box>
+  </Box>
+
+  {/* Botón de cerrar sesión */}
+ <IconButton
+  onClick={handleLogout} // 👈 Ahora dispara la función correctamente
+  sx={{
+    bgcolor: '#FEF2F2',
+    color: '#DC2626',
+    border: '1px solid #FECACA',
+    width: 40,
+    height: 40,
+    '&:hover': {
+      bgcolor: '#FEE2E2',
+    },
+  }}
+>
+  <ExitToApp sx={{ fontSize: 18 }} />
+</IconButton>
+
+</Box>
+
             </Box>
           </Container>
         </Box>

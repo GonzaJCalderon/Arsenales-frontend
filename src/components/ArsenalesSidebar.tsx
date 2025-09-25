@@ -30,6 +30,7 @@ import {
   ContentCopy,
   Logout,
   Person,
+  ManageAccounts, // 👈 Icono para usuarios
 } from '@mui/icons-material';
 
 export default function StyledSidebar() {
@@ -49,8 +50,19 @@ export default function StyledSidebar() {
     { text: 'Asignaciones', icon: <Assignment />, href: '/arsenales/asignaciones' },
     { text: 'Informes', icon: <Info />, href: '/arsenales/informes' },
     { text: 'Devoluciones', icon: <Restore />, href: '/arsenales/devoluciones' },
-    { text: 'Unificar Dependencias', icon: <Merge />, href: '/arsenales/unificar' },
-    { text: 'Armas Duplicadas', icon: <ContentCopy />, href: '/arsenales/duplicadas' },
+
+    // 👇 Nuevo ítem: Listado de usuarios
+    {
+      text: 'Usuarios del Sistema',
+      icon: <ManageAccounts />, // Ícono moderno para gestión de usuarios
+      href: '/arsenales/usuarios',
+    },
+
+    // Perfil del usuario actual
+    { text: 'Perfil de Usuario', icon: <Person />, href: '/arsenales/usuarios/perfil' },
+
+    // { text: 'Unificar Dependencias', icon: <Merge />, href: '/arsenales/unificar' },
+    // { text: 'Armas Duplicadas', icon: <ContentCopy />, href: '/arsenales/duplicadas' },
   ];
 
   /** Logout */
@@ -66,9 +78,7 @@ export default function StyledSidebar() {
       sx={{
         width: isExpanded ? 260 : 80,
         height: '100vh',
-        background: `
-          linear-gradient(180deg, #2563EB 0%, #1E40AF 100%)
-        `,
+        background: `linear-gradient(180deg, #2563EB 0%, #1E40AF 100%)`,
         boxShadow: '2px 0 6px rgba(0,0,0,0.1)',
         display: 'flex',
         flexDirection: 'column',

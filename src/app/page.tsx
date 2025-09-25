@@ -1,6 +1,7 @@
-'use client';
-import ArsenalesLogin from '@/components/ArsenalesLogin';
+import { redirect } from 'next/navigation';
 
 export default function Home() {
-  return <ArsenalesLogin />;
+  // ✅ Redirige automáticamente a /arsenales/login
+  redirect('/arsenales/login');
+  return null;
 }

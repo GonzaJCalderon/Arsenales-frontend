@@ -1,24 +1,22 @@
-// src/app/layout.tsx
-import type { ReactNode } from 'react';
-import ThemeRegistry from '@/theme/ThemeRegistry';
+import './globals.css'
+import { Poppins } from 'next/font/google'
 
-export const metadata = {
-  title: 'División Arsenales',
-  description: 'Sistema Informático de Arsenales',
-};
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-poppins'
+})
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
-    <html lang="es">
-      <head>
-        {/* 👇 Tag necesario para MUI */}
-        <meta name="emotion-insertion-point" content="" />
-      </head>
-      <body>
-        <ThemeRegistry>
-          {children}
-        </ThemeRegistry>
+    <html lang="es" className={poppins.variable}>
+      <body className={poppins.className}>
+        {children}
       </body>
     </html>
-  );
+  )
 }
