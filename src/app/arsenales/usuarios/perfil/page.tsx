@@ -2,7 +2,7 @@
 
 import {
   Box, Typography, Paper, Avatar, Button, Chip, Grid, Card, CardContent,
-  Skeleton, Alert, TextField, Stack, Snackbar, CircularProgress
+  Skeleton, Alert, TextField, Stack, Snackbar, CircularProgress, ChipProps
 } from '@mui/material';
 import {
   Edit as EditIcon,
@@ -12,7 +12,6 @@ import {
   VerifiedUser as VerifiedIcon,
   Save as SaveIcon,
   Close as CloseIcon,
-  Lock as LockIcon
 } from '@mui/icons-material';
 
 import { useUsuarioActual } from '@/hooks/useUsuarios';
@@ -49,12 +48,16 @@ export default function PerfilUsuarioPage() {
     }
   }, [usuarioHook]);
 
-  const getRolColor = (rol: string | undefined) => {
+  const getRolColor = (rol: string | undefined): ChipProps['color'] => {
     switch (rol?.toLowerCase()) {
-      case 'admin': return 'error';
-      case 'supervisor': return 'warning';
-      case 'usuario': return 'info';
-      default: return 'default';
+      case 'admin':
+        return 'error';
+      case 'supervisor':
+        return 'warning';
+      case 'usuario':
+        return 'info';
+      default:
+        return 'default';
     }
   };
 
@@ -77,11 +80,12 @@ export default function PerfilUsuarioPage() {
     try {
       setSavingUsername(true);
       const updated = await usuarioService.updateUsuario(userId, { username: username.trim() });
-      setUsuario(prev => prev ? { ...prev, username: updated.username } : prev);
+      setUsuario((prev) => (prev ? { ...prev, username: updated.username } : prev));
       setSnack({ open: true, type: 'success', msg: 'Usuario actualizado correctamente.' });
       setEditUsername(false);
-    } catch (e: any) {
-      setSnack({ open: true, type: 'error', msg: e.message || 'No se pudo actualizar el usuario.' });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'No se pudo actualizar el usuario.';
+      setSnack({ open: true, type: 'error', msg: message });
     } finally {
       setSavingUsername(false);
     }
@@ -114,8 +118,9 @@ export default function PerfilUsuarioPage() {
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
-    } catch (e: any) {
-      setSnack({ open: true, type: 'error', msg: e.message || 'No se pudo actualizar la contraseña.' });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'No se pudo actualizar la contraseña.';
+      setSnack({ open: true, type: 'error', msg: message });
     } finally {
       setSavingPassword(false);
     }
@@ -192,7 +197,7 @@ export default function PerfilUsuarioPage() {
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 1 }}>
                 <Chip
                   label={usuario.rol}
-                  color={getRolColor(usuario.rol) as any}
+                  color={getRolColor(usuario.rol)}
                   size="small"
                   sx={{
                     fontWeight: 'bold',

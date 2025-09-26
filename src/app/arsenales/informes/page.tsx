@@ -21,7 +21,7 @@ import {
   Divider,
 } from '@mui/material';
 import { Delete, BarChart } from '@mui/icons-material';
-import { useState } from 'react';
+import { ChangeEvent, useState } from 'react';
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/500.css';
 import '@fontsource/poppins/600.css';
@@ -59,9 +59,9 @@ export default function InformesArsenales() {
     },
   ];
 
-  const handleChangePage = (_event: any, newPage: number) => setPage(newPage);
+  const handleChangePage = (_event: unknown, newPage: number) => setPage(newPage);
 
-  const handleChangeRowsPerPage = (event: any) => {
+  const handleChangeRowsPerPage = (event: ChangeEvent<HTMLInputElement>) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
   };
